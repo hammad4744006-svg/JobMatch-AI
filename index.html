@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JobMatch AI</title>
+  <meta name="claude:search" content="JobMatch AI is a job recommendation app: upload a CV and AI ranks open jobs by match score, shows CV strength, skill gaps and learning links. Job seekers can save and apply to jobs; employers post jobs and review ranked applicants. Bold ink-navy and cobalt look with match rings, like a modern job portal.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Sign-in guard: without an account the app does not open -->
+  <style>html:not(.authed) body{visibility:hidden}</style>
+  <script src="js/auth.js"></script>
+  <script>JM.Auth.guard();</script>
+  <script>try{var t=localStorage.getItem('jm_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#home" aria-label="JobMatch AI home">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="62 20" stroke-linecap="round" transform="rotate(-90 16 16)"/><circle cx="16" cy="16" r="5" fill="currentColor"/></svg></span>
+      JobMatch<b>AI</b>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#home" data-v="home">Home</a>
+      <a href="#find" data-v="find">Find jobs</a>
+      <a href="#scan" data-v="scan" class="scan-link"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>AI Scanner</a>
+      <a href="#jobs" data-v="jobs">Browse</a>
+      <a href="#saved" data-v="saved">Saved <span class="pill" id="n-saved">0</span></a>
+      <a href="#apps" data-v="apps">Applications <span class="pill" id="n-apps">0</span></a>
+      <a href="#employer" data-v="employer" class="emp">For employers</a>
+    </nav>
+    <div class="user" id="user">
+      <button class="user-btn" id="userBtn" aria-expanded="false" aria-haspopup="true"><span class="av sm" id="userAv"></span><span class="user-name" id="userName"></span></button>
+      <div class="user-menu" id="userMenu" hidden>
+        <div class="um-head"><span class="av" id="umAv"></span><div><b id="umName"></b><small id="umEmail"></small></div></div>
+        <span class="role-tag" id="umRole"></span>
+        <button class="btn sm" id="signOut">Sign out</button>
+      </div>
+    </div>
+    <button class="icon-btn" id="theme" aria-label="Switch light or dark theme">
+      <svg class="sun" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+      <svg class="moon" viewBox="0 0 24 24" width="20" height="20"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<section class="view" id="v-home">
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <span class="kicker">AI-powered job recommendations</span>
+        <h1>Your CV already knows which job you should get.</h1>
+        <p>Upload your CV and JobMatch AI reads your skills, education and experience, then ranks every open job by how well it fits you, and shows exactly which skills to learn next.</p>
+        <div class="row">
+          <a class="btn lime" href="#find">Upload my CV</a>
+          <a class="btn ghost-light" href="#scan">Scan CV with camera</a>
+        </div>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="cv-card">
+          <div class="cv-head"><span class="av">AK</span><div><b>Ayesha Khan</b><small>BS Computer Science</small></div></div>
+          <div class="cv-lines"><i style="width:92%"></i><i style="width:74%"></i><i style="width:84%"></i></div>
+          <div class="cv-tags"><span>Flutter</span><span>Python</span><span>Firebase</span><span>SQL</span><span>ML</span></div>
+          <div class="scan"></div>
+        </div>
+        <div class="fly f1"><span class="mini-ring" style="--p:92;--c:var(--ok)"><b>92</b></span><div><b>Flutter Developer</b><small>Lahore · Full-time</small></div></div>
+        <div class="fly f2"><span class="mini-ring" style="--p:78;--c:var(--pri)"><b>78</b></span><div><b>ML Intern</b><small>Karachi · Internship</small></div></div>
+        <div class="fly f3"><span class="mini-ring" style="--p:41;--c:var(--acc)"><b>41</b></span><div><b>DevOps Engineer</b><small>Islamabad</small></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap section">
+    <h2 class="h2">How it works</h2>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><h3>Upload your CV</h3><p>PDF, Word or text. Nothing is sent anywhere unless you use AI matching.</p></div>
+      <div class="step"><span class="num">2</span><h3>AI reads your profile</h3><p>Skills, education and years of experience are pulled out automatically.</p></div>
+      <div class="step"><span class="num">3</span><h3>Get ranked jobs</h3><p>Every job gets a match score with the skills you have and the ones you're missing.</p></div>
+      <div class="step"><span class="num">4</span><h3>Apply and grow</h3><p>Apply in one click, track your applications and close your skill gaps.</p></div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap section">
+      <div class="sec-head"><h2 class="h2">Browse by category</h2><a href="#jobs" class="link">All jobs →</a></div>
+      <div class="cats" id="cats"></div>
+    </div>
+  </div>
+
+  <div class="wrap section">
+    <div class="sec-head"><h2 class="h2">Latest openings</h2><a href="#jobs" class="link">See all →</a></div>
+    <div class="grid3" id="latest"></div>
+  </div>
+</section>
+
+<!-- ================= FIND JOBS ================= -->
+<section class="view" id="v-find" hidden>
+  <div class="wrap find">
+    <aside class="panel upload">
+      <h2 class="h3">Your CV</h2>
+      <label class="drop" id="drop" for="file">
+        <input type="file" id="file" accept=".pdf,.docx,.txt,.md">
+        <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M14 6h14l10 10v24a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M28 6v10h10M24 34V22m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <b id="fname">Drop your CV here or click to choose</b>
+        <small>PDF · DOCX · TXT</small>
+      </label>
+      <details class="paste" id="pasteBox">
+        <summary>Or paste CV text</summary>
+        <textarea id="cv" placeholder="Paste your CV text here…"></textarea>
+      </details>
+      <div class="row">
+        <button class="btn pri grow" id="go">Find my jobs</button>
+        <button class="btn" id="demo">Sample CV</button>
+      </div>
+      <label class="switch"><input type="checkbox" id="useAI" checked> <span>Use AI (Claude) when available</span></label>
+      <div class="status" id="st" role="status"></div>
+      <div class="progress" id="prog" hidden><i></i></div>
+    </aside>
+
+    <div class="results" id="results">
+      <div class="empty-state" id="emptyFind">
+        <div class="es-art" aria-hidden="true"><span class="mini-ring big" style="--p:0;--c:var(--pri)"><b>?</b></span></div>
+        <h2 class="h3">Your matches will appear here</h2>
+        <p>Upload a CV, or click <b>Sample CV</b> to try the app with a made-up profile.</p>
+      </div>
+      <div id="resultBody" hidden>
+        <div class="profile-grid">
+          <div class="panel profile" id="prof"></div>
+          <div class="panel strength" id="strength"></div>
+        </div>
+        <div class="panel gap" id="gap"></div>
+        <div class="toolbar">
+          <h2 class="h3" id="rtitle">Recommended jobs</h2>
+          <div class="filters">
+            <input type="search" id="rq" placeholder="Search…" aria-label="Search results">
+            <select id="rcity" aria-label="City"></select>
+            <select id="rtype" aria-label="Job type"></select>
+            <select id="rmin" aria-label="Minimum match"><option value="0">Any match</option><option value="40">40%+</option><option value="60">60%+</option><option value="75">75%+</option></select>
+            <select id="rsort" aria-label="Sort"><option value="score">Best match</option><option value="new">Newest</option><option value="exp">Least experience</option></select>
+          </div>
+        </div>
+        <div class="list" id="rlist"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AI CV SCANNER ================= -->
+<section class="view" id="v-scan" hidden>
+  <div class="scan-head">
+    <div class="wrap">
+      <span class="kicker">AI CV Scanner</span>
+      <h1 class="h1s">Show a CV to the camera. Only CVs get through.</h1>
+      <p>The scanner reads the paper, checks whether it is really a CV, and rejects anything else. For a CV, the AI assistant explains it and answers questions about it, and nothing else.</p>
+    </div>
+  </div>
+  <div class="wrap scanner">
+    <div class="scan-left">
+      <div class="stage" id="scStage" data-state="idle">
+        <video id="scVideo" playsinline muted></video>
+        <img id="scImg" alt="Scanned paper">
+        <div class="stage-idle" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="110" height="110"><rect x="30" y="18" width="60" height="80" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="48" cy="38" r="7" fill="currentColor"/><path d="M60 34h20M60 42h14M40 58h40M40 66h40M40 74h28M40 82h34" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          <b>Point the camera at a CV</b><span>or upload a photo of one</span>
+        </div>
+        <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="beam"></span></div>
+        <span class="badge-live" id="scBadge">Waiting</span>
+        <div class="stage-foot">
+          <span class="conf" id="scConf" style="--p:0"><b id="scConfN">—</b></span>
+          <div class="grow"><div class="scmsg" id="scMsg" role="status"></div><div class="signals" id="scSignals"></div></div>
+        </div>
+      </div>
+      <div class="scan-ctrl">
+        <button class="btn pri" id="scCam">Start camera</button>
+        <button class="btn lime" id="scCapture" disabled>Scan now</button>
+        <label class="btn" for="scFile">Upload photo<input type="file" id="scFile" accept="image/*" capture="environment" hidden></label>
+        <button class="btn" id="scFlip" hidden>Switch camera</button>
+        <label class="switch" id="scAutoWrap" hidden><input type="checkbox" id="scAuto"> <span>Auto-detect</span></label>
+      </div>
+      <p class="small" id="scEngine"></p>
+    </div>
+
+    <div class="assistant panel">
+      <div class="as-head">
+        <span class="orb" id="scOrb" data-state="idle" aria-hidden="true"><i></i></span>
+        <div class="grow"><b>CV Assistant</b><div class="small">Answers only about the scanned CV</div></div>
+        <button class="icon-btn speak" id="scSpeak" aria-pressed="false" aria-label="Read answers aloud"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="chat" id="scChat" aria-live="polite"></div>
+      <div class="qchips" id="scChips" hidden>
+        <button data-q="Give me a summary of this CV">Summary</button>
+        <button data-q="Which jobs are best for this CV?">Best jobs</button>
+        <button data-q="What skills are on this CV?">Skills</button>
+        <button data-q="What skills should be learned next?">Skills to learn</button>
+        <button data-q="How can this CV be improved?">Improve CV</button>
+        <button data-q="What is the CV score?">CV score</button>
+      </div>
+      <form class="ask" id="scAsk"><input id="scQ" placeholder="Ask about this CV…" autocomplete="off" aria-label="Question about the CV"><button class="btn pri" type="submit">Ask</button></form>
+      <button class="btn grow-btn" id="scUse" hidden>Find jobs for this CV →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BROWSE ================= -->
+<section class="view" id="v-jobs" hidden>
+  <div class="wrap section">
+    <div class="toolbar">
+      <h2 class="h2" id="jtitle">All jobs</h2>
+      <div class="filters">
+        <input type="search" id="jq" placeholder="Title, company or skill" aria-label="Search jobs">
+        <select id="jcat" aria-label="Category"></select>
+        <select id="jcity" aria-label="City"></select>
+        <select id="jtype" aria-label="Job type"></select>
+      </div>
+    </div>
+    <p class="small">Jobs tagged <span class="tag">sample</span> are demo listings built into the app.</p>
+    <div class="list" id="jlist"></div>
+  </div>
+</section>
+
+<!-- ================= SAVED ================= -->
+<section class="view" id="v-saved" hidden>
+  <div class="wrap section">
+    <h2 class="h2">Saved jobs</h2>
+    <div class="list" id="slist"></div>
+  </div>
+</section>
+
+<!-- ================= APPLICATIONS ================= -->
+<section class="view" id="v-apps" hidden>
+  <div class="wrap section">
+    <h2 class="h2">My applications</h2>
+    <div class="pipeline" id="pipe"></div>
+    <div class="list" id="alist"></div>
+  </div>
+</section>
+
+<!-- ================= EMPLOYER ================= -->
+<section class="view" id="v-employer" hidden>
+  <div class="emp-hero">
+    <div class="wrap">
+      <span class="kicker">For employers</span>
+      <h1 class="h1s">Post a job. Get applicants ranked by AI.</h1>
+      <p>Every applicant is scored against your required skills, so the best fits are always at the top.</p>
+    </div>
+  </div>
+  <div class="wrap emp">
+    <form class="panel post" id="pf">
+      <h2 class="h3">Post a new job</h2>
+      <label class="full">Job title<input name="title" required placeholder="e.g. Junior Flutter Developer"></label>
+      <label>Company<input name="company" required></label>
+      <label>City<input name="city" required placeholder="e.g. Lahore" list="citylist"></label>
+      <datalist id="citylist"><option>Lahore</option><option>Karachi</option><option>Islamabad</option><option>Rawalpindi</option><option>Faisalabad</option><option>Multan</option><option>Peshawar</option><option>Remote</option></datalist>
+      <label>Category<select name="cat" id="pcat"></select></label>
+      <label>Job type<select name="type"><option>Full-time</option><option>Part-time</option><option>Internship</option><option>Remote</option><option>Contract</option></select></label>
+      <label>Min. experience (years)<input type="number" name="exp" min="0" max="30" value="0"></label>
+      <label class="full">Salary<input name="salary" placeholder="e.g. PKR 120k – 160k"></label>
+      <label class="full">Required skills <small>(type and press comma or Enter)</small>
+        <div class="taginput" id="tagbox"><input id="taginp" placeholder="Flutter, Firebase, Git…" autocomplete="off"></div>
+      </label>
+      <div class="full sugg" id="sugg"></div>
+      <label class="full">Job description<textarea name="desc" required rows="4"></textarea></label>
+      <label>People needed<input type="number" name="seats" min="1" value="1"></label>
+      <div class="row end"><button class="btn pri" id="pbtn" type="submit">Publish job</button></div>
+      <div class="status full" id="pst" role="status"></div>
+    </form>
+    <div>
+      <div class="sec-head"><h2 class="h3">Your posted jobs</h2><span class="small" id="dbnote"></span></div>
+      <div class="list" id="elist"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="logo sm">JobMatch<b>AI</b></span>
+    <span class="small">Final year project · AI-based job recommendation system</span>
+  </div>
+</footer>
+
+<!-- ================= MODAL ================= -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-bg" data-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+    <button class="icon-btn close" data-close aria-label="Close">✕</button>
+    <div id="mbody"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- Libraries: PDF and Word readers -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<!-- App scripts -->
+<script src="js/data.js"></script>
+<script src="js/matcher.js"></script>
+<script src="js/cv-reader.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/scanner.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

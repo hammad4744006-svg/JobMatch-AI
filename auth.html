@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · JobMatch AI</title>
+  <meta name="claude:search" content="Sign in, sign up and forgot-password page for the JobMatch AI job recommendation app. Styled like an antique careers bureau: parchment card, brass emblem, wax seal and an APPROVED ink stamp on success.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Courier+Prime&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/auth.css">
+  <script src="js/auth.js"></script>
+  <script>if (JM.Auth.session()) location.replace('index.html' + (new URLSearchParams(location.search).get('next') ? '#' + new URLSearchParams(location.search).get('next') : ''));</script>
+</head>
+<body>
+<div class="auth">
+
+  <!-- ============ LEFT: the poster ============ -->
+  <aside class="poster">
+    <div class="poster-top"><span>Est. MMXXVI</span><span>✦</span><span>Bureau of Careers</span></div>
+
+    <div class="emblem" aria-hidden="true">
+      <svg viewBox="0 0 300 300">
+        <defs><path id="circ" d="M150,150 m-118,0 a118,118 0 1,1 236,0 a118,118 0 1,1 -236,0"/></defs>
+        <g class="spin">
+          <circle cx="150" cy="150" r="140" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="150" cy="150" r="132" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 5"/>
+          <text font-family="Cinzel" font-size="15" letter-spacing="4.2" fill="currentColor"><textPath href="#circ">JOBMATCH AI ✦ THE BUREAU OF CAREERS ✦ FOUNDED ON MERIT ✦</textPath></text>
+        </g>
+        <circle cx="150" cy="150" r="98" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="150" cy="150" r="92" fill="none" stroke="currentColor" stroke-width=".8"/>
+        <g class="spin-rev" stroke="currentColor" fill="none">
+          <path d="M150 62 L162 138 L238 150 L162 162 L150 238 L138 162 L62 150 L138 138 Z" stroke-width="1.6"/>
+          <path d="M150 90 L156 144 L210 150 L156 156 L150 210 L144 156 L90 150 L144 144 Z" stroke-width="1" opacity=".7" transform="rotate(45 150 150)"/>
+        </g>
+        <circle cx="150" cy="150" r="34" fill="#15110d" stroke="currentColor" stroke-width="2"/>
+        <text x="150" y="162" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-weight="600" font-size="34" fill="currentColor">JM</text>
+      </svg>
+    </div>
+
+    <div class="poster-copy">
+      <h1>Every great career begins with a <em>signature.</em></h1>
+      <p>Sign the register to enter JobMatch AI, where your CV is read, weighed and matched to the work that suits you best.</p>
+      <ul class="ledger">
+        <li><b>I.</b> AI matches your CV to open jobs</li>
+        <li><b>II.</b> The camera scanner reads paper CVs</li>
+        <li><b>III.</b> Employers see applicants ranked by merit</li>
+      </ul>
+    </div>
+    <div class="poster-foot">No. 0001 · Lahore · Karachi · Islamabad</div>
+  </aside>
+
+  <!-- ============ RIGHT: the parchment card ============ -->
+  <main class="desk">
+    <div class="card" id="card">
+      <span class="orn tl"></span><span class="orn tr"></span><span class="orn bl"></span><span class="orn br"></span>
+
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-in" aria-selected="true" data-panel="in">Sign in</button>
+        <button role="tab" id="tab-up" aria-selected="false" data-panel="up">Sign up</button>
+      </div>
+
+      <!-- SIGN IN -->
+      <section class="panel" id="p-in">
+        <h2>Welcome back</h2>
+        <p class="lead">Enter your particulars to open the register.</p>
+        <form id="f-in" novalidate>
+          <label>Email<input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label>
+          <label>Password
+            <span class="pw"><input type="password" name="password" autocomplete="current-password" required placeholder="••••••••"><button type="button" class="eye" aria-label="Show password">show</button></span>
+          </label>
+          <div class="between">
+            <label class="check"><input type="checkbox" name="remember" checked> <span>Keep me signed in</span></label>
+            <button type="button" class="linkish" data-go="forgot">Forgot password?</button>
+          </div>
+          <button class="seal-btn" type="submit"><span>Sign in</span></button>
+          <p class="msg" role="alert"></p>
+        </form>
+        <div class="or"><span>or</span></div>
+        <button class="ghost" id="demo">Enter with a demo account</button>
+      </section>
+
+      <!-- SIGN UP -->
+      <section class="panel" id="p-up" hidden>
+        <h2>Open a new account</h2>
+        <p class="lead">One signature, and the bureau opens its doors to you.</p>
+        <form id="f-up" novalidate>
+          <fieldset class="roles">
+            <legend>I am a</legend>
+            <label class="ticket"><input type="radio" name="role" value="seeker" checked><span><b>Job seeker</b><small>Find work that fits my CV</small></span></label>
+            <label class="ticket"><input type="radio" name="role" value="employer"><span><b>Employer</b><small>Post jobs, rank applicants</small></span></label>
+          </fieldset>
+          <label>Full name<input name="name" autocomplete="name" required placeholder="Ayesha Khan"></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label>
+          <div class="two">
+            <label>Password
+              <span class="pw"><input type="password" name="password" autocomplete="new-password" required placeholder="8+ characters" id="newpw"><button type="button" class="eye" aria-label="Show password">show</button></span>
+            </label>
+            <label>Confirm password<input type="password" name="confirm" autocomplete="new-password" required placeholder="once more"></label>
+          </div>
+          <div class="meter" id="meter" aria-live="polite"><i></i><i></i><i></i><i></i><span></span></div>
+          <div class="two">
+            <label>Security question
+              <select name="question" required>
+                <option value="">Choose one…</option>
+                <option>What is the name of your first school?</option>
+                <option>In which city was your mother born?</option>
+                <option>What was the name of your first pet?</option>
+                <option>What is your favourite teacher's name?</option>
+                <option>What is your favourite food?</option>
+              </select>
+            </label>
+            <label>Your answer<input name="answer" required placeholder="used to reset your password" autocomplete="off"></label>
+          </div>
+          <label class="check"><input type="checkbox" name="agree" required> <span>I agree to keep my details honest and true.</span></label>
+          <button class="seal-btn" type="submit"><span>Create account</span></button>
+          <p class="msg" role="alert"></p>
+        </form>
+      </section>
+
+      <!-- FORGOT PASSWORD -->
+      <section class="panel" id="p-forgot" hidden>
+        <button type="button" class="linkish back" data-go="in">← Back to sign in</button>
+        <h2>Recover your key</h2>
+        <p class="lead" id="fg-lead">Write the email you signed up with. We will ask your security question.</p>
+        <form id="f-fg1" novalidate>
+          <label>Email<input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label>
+          <button class="seal-btn" type="submit"><span>Continue</span></button>
+          <p class="msg" role="alert"></p>
+        </form>
+        <form id="f-fg2" novalidate hidden>
+          <div class="question" id="fg-q"></div>
+          <label>Your answer<input name="answer" required autocomplete="off"></label>
+          <div class="two">
+            <label>New password
+              <span class="pw"><input type="password" name="password" required autocomplete="new-password" placeholder="8+ characters"><button type="button" class="eye" aria-label="Show password">show</button></span>
+            </label>
+            <label>Confirm new password<input type="password" name="confirm" required autocomplete="new-password"></label>
+          </div>
+          <button class="seal-btn" type="submit"><span>Set new password</span></button>
+          <p class="msg" role="alert"></p>
+        </form>
+      </section>
+
+      <div class="wax" aria-hidden="true"><span>JM</span></div>
+      <div class="stamp" id="stamp" aria-hidden="true">Approved</div>
+    </div>
+    <p class="fine">Your account is kept in this browser on this computer. Passwords are stored as secure hashes, never as plain text.</p>
+  </main>
+</div>
+<script src="js/auth-page.js"></script>
+</body>
+</html>
